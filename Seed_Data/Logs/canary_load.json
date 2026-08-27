@@ -1,0 +1,6 @@
+[
+  {"timestamp":"2024-01-15T15:10:00Z","level":"INFO","service":"matching-engine","message":"Canary build promoted to full traffic","spanId":"sp-mex-001","env":"prod","region":"us-east-1","host":"mex-prod-1.use1.internal","event":"canary_promoted","data":{"order_id":"ord-770000"}},
+  {"timestamp":"2024-01-15T15:10:20Z","level":"WARN","service":"matching-engine","message":"Load average 8.0 above threshold 4","spanId":"sp-mex-002","env":"prod","region":"us-east-1","host":"mex-prod-2.use1.internal","event":"load_average_high","data":{"order_id":"ord-770001"}},
+  {"timestamp":"2024-01-15T15:10:40Z","level":"WARN","service":"matching-engine","message":"Load average 12.0 above threshold 4","spanId":"sp-mex-003","env":"prod","region":"us-east-1","host":"mex-prod-3.use1.internal","event":"load_average_high","data":{"order_id":"ord-770002"}},
+  {"timestamp":"2024-01-15T15:11:00Z","level":"ERROR","service":"matching-engine","message":"Order validation CPU hot loop detected","traceId":"l-1","spanId":"sp-mex-004","env":"prod","region":"us-east-1","host":"mex-prod-1.use1.internal","event":"cpu_hot_loop","data":{"order_id":"ord-770003"}}
+]

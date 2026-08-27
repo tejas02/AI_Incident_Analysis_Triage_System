@@ -1,0 +1,6 @@
+[
+  {"timestamp":"2024-01-15T14:40:00Z","level":"WARN","service":"trade-reporting","message":"Redaction filter bypassed for order context field","spanId":"sp-trp-001","env":"prod","region":"us-east-1","host":"trp-prod-1.use1.internal","event":"redaction_bypassed","data":{"trade_id":"trd-550200","clearing_house":"FICC"}},
+  {"timestamp":"2024-01-15T14:40:01Z","level":"WARN","service":"trade-reporting","message":"Redaction filter bypassed for order context field","spanId":"sp-trp-002","env":"prod","region":"us-east-1","host":"trp-prod-2.use1.internal","event":"redaction_bypassed","data":{"trade_id":"trd-550201","clearing_house":"FICC"}},
+  {"timestamp":"2024-01-15T14:40:02Z","level":"ERROR","service":"trade-reporting","message":"Sensitive client identifier written to log sink","traceId":"s-1","spanId":"sp-trp-003","env":"prod","region":"us-east-1","host":"trp-prod-3.use1.internal","event":"redaction_bypassed","data":{"trade_id":"trd-550202","clearing_house":"FICC"}},
+  {"timestamp":"2024-01-15T14:40:05Z","level":"WARN","service":"order-gateway","message":"Debug log emitted raw client context","spanId":"sp-ogw-004","env":"prod","region":"us-east-1","host":"ogw-prod-1.use1.internal","event":"service_warning","data":{"client_id":"asset-mgmt-alpha","session_id":"sess-48213"}}
+]

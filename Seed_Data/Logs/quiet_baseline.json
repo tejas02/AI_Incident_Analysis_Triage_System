@@ -1,14 +1,14 @@
 [
-  {"timestamp": "2024-01-15T14:00:00Z", "level": "INFO", "service": "order-gateway", "message": "Health check passed"},
-  {"timestamp": "2024-01-15T14:00:30Z", "level": "INFO", "service": "auth-service", "message": "Token validated for session 8842"},
-  {"timestamp": "2024-01-15T14:01:00Z", "level": "INFO", "service": "matching-engine", "message": "Order matched: BOND-3001 qty 100"},
-  {"timestamp": "2024-01-15T14:01:30Z", "level": "INFO", "service": "market-data-feed", "message": "Published 4200 quotes"},
-  {"timestamp": "2024-01-15T14:02:00Z", "level": "INFO", "service": "price-engine", "message": "Reference data refreshed"},
-  {"timestamp": "2024-01-15T14:02:30Z", "level": "INFO", "service": "trade-reporting", "message": "Batch reported: 1500 trades"},
-  {"timestamp": "2024-01-15T14:03:00Z", "level": "INFO", "service": "order-gateway", "message": "Health check passed"},
-  {"timestamp": "2024-01-15T14:03:30Z", "level": "INFO", "service": "auth-service", "message": "Token validated for session 8843"},
-  {"timestamp": "2024-01-15T14:04:00Z", "level": "INFO", "service": "matching-engine", "message": "Order matched: BOND-3002 qty 250"},
-  {"timestamp": "2024-01-15T14:04:30Z", "level": "WARN", "service": "market-data-feed", "message": "Quote latency 120ms slightly elevated"},
-  {"timestamp": "2024-01-15T14:05:00Z", "level": "INFO", "service": "price-engine", "message": "Reference data refreshed"},
-  {"timestamp": "2024-01-15T14:05:30Z", "level": "INFO", "service": "trade-reporting", "message": "Batch reported: 1620 trades"}
+  {"timestamp":"2024-01-15T14:00:00Z","level":"INFO","service":"order-gateway","message":"Health check passed","spanId":"sp-ogw-001","env":"prod","region":"us-east-1","host":"ogw-prod-1.use1.internal","event":"health_check_ok","data":{"client_id":"asset-mgmt-alpha","session_id":"sess-48210"}},
+  {"timestamp":"2024-01-15T14:00:30Z","level":"INFO","service":"auth-service","message":"Token validated for session 8842","spanId":"sp-auth-002","env":"prod","region":"us-east-1","host":"auth-prod-2.use1.internal","event":"session_validated","data":{"client_id":"hedge-fund-beta"}},
+  {"timestamp":"2024-01-15T14:01:00Z","level":"INFO","service":"matching-engine","message":"Order matched: BOND-3001 qty 100","spanId":"sp-mex-003","env":"prod","region":"us-east-1","host":"mex-prod-3.use1.internal","event":"order_matched","data":{"order_id":"ord-770002"}},
+  {"timestamp":"2024-01-15T14:01:30Z","level":"INFO","service":"market-data-feed","message":"Published 4200 quotes","spanId":"sp-mdf-004","env":"prod","region":"us-east-1","host":"mdf-prod-1.use1.internal","event":"quotes_published","data":{"provider":"rates-a"}},
+  {"timestamp":"2024-01-15T14:02:00Z","level":"INFO","service":"price-engine","message":"Reference data refreshed","spanId":"sp-pxe-005","env":"prod","region":"us-east-1","host":"pxe-prod-2.use1.internal","event":"reference_refreshed","data":{"provider":"rates-a","record_type":"AAAA"}},
+  {"timestamp":"2024-01-15T14:02:30Z","level":"INFO","service":"trade-reporting","message":"Batch reported: 1500 trades","spanId":"sp-trp-006","env":"prod","region":"us-east-1","host":"trp-prod-3.use1.internal","event":"trade_reported","data":{"trade_id":"trd-550205","clearing_house":"FICC"}},
+  {"timestamp":"2024-01-15T14:03:00Z","level":"INFO","service":"order-gateway","message":"Health check passed","spanId":"sp-ogw-007","env":"prod","region":"us-east-1","host":"ogw-prod-1.use1.internal","event":"health_check_ok","data":{"client_id":"asset-mgmt-alpha","session_id":"sess-48216"}},
+  {"timestamp":"2024-01-15T14:03:30Z","level":"INFO","service":"auth-service","message":"Token validated for session 8843","spanId":"sp-auth-008","env":"prod","region":"us-east-1","host":"auth-prod-2.use1.internal","event":"session_validated","data":{"client_id":"hedge-fund-beta"}},
+  {"timestamp":"2024-01-15T14:04:00Z","level":"INFO","service":"matching-engine","message":"Order matched: BOND-3002 qty 250","spanId":"sp-mex-009","env":"prod","region":"us-east-1","host":"mex-prod-3.use1.internal","event":"order_matched","data":{"order_id":"ord-770008"}},
+  {"timestamp":"2024-01-15T14:04:30Z","level":"WARN","service":"market-data-feed","message":"Quote latency 120ms slightly elevated","spanId":"sp-mdf-010","env":"prod","region":"us-east-1","host":"mdf-prod-1.use1.internal","event":"latency_breach","data":{"latency_ms":120,"provider":"rates-a"}},
+  {"timestamp":"2024-01-15T14:05:00Z","level":"INFO","service":"price-engine","message":"Reference data refreshed","spanId":"sp-pxe-011","env":"prod","region":"us-east-1","host":"pxe-prod-2.use1.internal","event":"reference_refreshed","data":{"provider":"rates-a","record_type":"AAAA"}},
+  {"timestamp":"2024-01-15T14:05:30Z","level":"INFO","service":"trade-reporting","message":"Batch reported: 1620 trades","spanId":"sp-trp-012","env":"prod","region":"us-east-1","host":"trp-prod-3.use1.internal","event":"trade_reported","data":{"trade_id":"trd-550211","clearing_house":"FICC"}}
 ]

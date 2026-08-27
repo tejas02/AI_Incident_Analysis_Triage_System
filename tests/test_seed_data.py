@@ -62,3 +62,11 @@ def test_topology_transitive_dependencies():
         "price-engine",
         "trade-reporting",
     } <= deps
+
+
+def test_extended_scenarios_present():
+    ids = {i.id for i in store.historical_incidents}
+    assert {f"INC-0{n}" for n in range(13, 21)} <= ids  # INC-013..INC-020
+    assert {"reporting_not_persisted", "price_dns_failure", "rate_limit_429",
+            "market_open_surge", "canary_load", "rfq_flow"} <= set(store.log_batches)
+    assert {"reporting_not_persisted", "price_dns_failure", "full_outage"} <= set(store.alert_scenarios)

@@ -1,0 +1,4 @@
+[
+  {"service":"order-gateway","metric":"connection_errors_per_min","threshold":10,"currentValue":480,"id":"alrt-1003","firedAt":"2024-01-15T14:02:00.000Z","priority":"P1","runbookUrl":"https://runbooks.tradeweb.internal/alerts/connection_errors_per_min","status":"firing"},
+  {"service":"auth-service","metric":"thread_pool_used_pct","threshold":85,"currentValue":100,"id":"alrt-1004","firedAt":"2024-01-15T14:03:00.000Z","priority":"P3","runbookUrl":"https://runbooks.tradeweb.internal/alerts/thread_pool_used_pct","status":"firing"}
+]
