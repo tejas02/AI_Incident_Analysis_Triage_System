@@ -1,0 +1,110 @@
+[
+  {
+    "id": "INC-001",
+    "title": "Stale price order rejections during morning session",
+    "description": "Roughly 40% of corporate bond orders were rejected as stale over a 20 minute window. The order-gateway flagged prices from market-data-feed as older than the freshness threshold, so the matching-engine refused to book them.",
+    "affectedServices": ["order-gateway", "matching-engine", "market-data-feed"],
+    "severity": "HIGH",
+    "rootCause": "The market-data-feed price cache stopped refreshing because its websocket subscription to price-engine stalled without raising an error, so it kept serving quotes that grew increasingly stale.",
+    "resolution": "Restarted the market-data-feed feed handler to re-establish the price-engine subscription and added a staleness watchdog that fails the feed over when quote age exceeds one second."
+  },
+  {
+    "id": "INC-002",
+    "title": "Matching engine crash loop on malformed order",
+    "description": "The matching-engine repeatedly crashed and restarted, halting all order booking for eight minutes. Order-gateway backed up and trade-reporting stopped receiving fills.",
+    "affectedServices": ["matching-engine", "trade-reporting", "order-gateway"],
+    "severity": "CRITICAL",
+    "rootCause": "An unhandled exception in the order book triggered by a malformed FIX message from a client sent the process into a crash loop.",
+    "resolution": "Rolled back the deploy that removed a validation guard and added strict input validation that rejects malformed messages before they reach the order book."
+  },
+  {
+    "id": "INC-003",
+    "title": "Market data feed latency spike under load",
+    "description": "Quote publication latency on market-data-feed rose from 20ms to over 800ms during a burst of volatility, delaying pricing for downstream consumers.",
+    "affectedServices": ["market-data-feed", "price-engine"],
+    "severity": "HIGH",
+    "rootCause": "Long garbage collection pauses in price-engine under heavy load increased the time to compute quotes, which backed up the market-data-feed publication pipeline.",
+    "resolution": "Tuned the price-engine JVM heap and GC settings and added backpressure so the feed sheds load gracefully instead of queueing."
+  },
+  {
+    "id": "INC-004",
+    "title": "Auth service outage from expired certificate",
+    "description": "All login and token validation requests failed for six minutes, blocking order submission through order-gateway.",
+    "affectedServices": ["auth-service", "order-gateway"],
+    "severity": "HIGH",
+    "rootCause": "The token signing certificate expired and every token validation was rejected because no rotation had been scheduled.",
+    "resolution": "Rotated the signing certificate and added expiry alerting 30 days ahead plus automated rotation."
+  },
+  {
+    "id": "INC-005",
+    "title": "Matching engine memory exhaustion",
+    "description": "The matching-engine slowed and then stopped booking orders as heap usage climbed to 99% and the process was OOM-killed.",
+    "affectedServices": ["matching-engine"],
+    "severity": "HIGH",
+    "rootCause": "A memory leak in the client session cache prevented eviction, so the heap filled over several hours until an out-of-memory error terminated the process.",
+    "resolution": "Patched the session cache to evict idle entries, raised the heap limit, and added a heap-usage alert at 85%."
+  },
+  {
+    "id": "INC-006",
+    "title": "Error cascade from market data outage",
+    "description": "A brief market-data-feed outage cascaded: order-gateway retries saturated the matching-engine thread pool and order flow stopped platform-wide for several minutes.",
+    "affectedServices": ["market-data-feed", "order-gateway", "matching-engine"],
+    "severity": "CRITICAL",
+    "rootCause": "When market-data-feed dropped, order-gateway retried aggressively with no backoff, exhausting the matching-engine thread pool and turning a localized outage into a platform-wide stall.",
+    "resolution": "Added a circuit breaker on the market-data-feed dependency and bulkhead isolation with bounded retries and exponential backoff in order-gateway."
+  },
+  {
+    "id": "INC-007",
+    "title": "Intermittent trade reporting timeouts",
+    "description": "Trade-reporting intermittently failed to persist fills, with sporadic timeouts spread over an hour rather than a single burst.",
+    "affectedServices": ["trade-reporting"],
+    "severity": "MEDIUM",
+    "rootCause": "A flaky network path to the downstream reporting database caused intermittent write timeouts under normal load.",
+    "resolution": "Added connection retries with jitter, shortened the write timeout, and put an active health check on the reporting database link."
+  },
+  {
+    "id": "INC-008",
+    "title": "Bad config change misrouted orders",
+    "description": "After a routine configuration deploy, a subset of orders were routed to the wrong matching-engine endpoint and silently dropped.",
+    "affectedServices": ["order-gateway"],
+    "severity": "HIGH",
+    "rootCause": "A configuration change set an incorrect matching-engine endpoint for one venue, so those orders were sent to a dead address.",
+    "resolution": "Rolled back the configuration and added endpoint validation and a canary check to the CI pipeline for config changes."
+  },
+  {
+    "id": "INC-009",
+    "title": "Price engine divergence from stale reference data",
+    "description": "Computed prices from price-engine drifted from venue prices, producing quotes that failed downstream reconciliation checks.",
+    "affectedServices": ["price-engine", "market-data-feed"],
+    "severity": "MEDIUM",
+    "rootCause": "Stale reference data in price-engine caused computed prices to diverge from the market because a scheduled reference reload had silently failed.",
+    "resolution": "Forced a reference data reload, added a post-reload reconciliation check, and alerted when reference data age exceeds the daily window."
+  },
+  {
+    "id": "INC-010",
+    "title": "Trade reporting backlog past regulatory window",
+    "description": "The trade-reporting batch job fell behind and risked breaching the regulatory reporting deadline as the queue depth grew.",
+    "affectedServices": ["trade-reporting"],
+    "severity": "MEDIUM",
+    "rootCause": "A slow single-threaded batch job could not keep up with end-of-day volume, backing the reporting queue up past the regulatory window.",
+    "resolution": "Parallelized the batch job across partitions and added a queue-depth alert tied to the regulatory deadline."
+  },
+  {
+    "id": "INC-011",
+    "title": "Stale quotes during high volatility",
+    "description": "During a volatility spike, market-data-feed served quotes that lagged the market, and price-engine could not keep pace with incoming updates.",
+    "affectedServices": ["market-data-feed", "price-engine"],
+    "severity": "HIGH",
+    "rootCause": "Under peak update rates the price-engine fell behind and market-data-feed continued publishing the last computed quote, so consumers received stale prices.",
+    "resolution": "Added staleness detection on published quotes and a failover to a secondary feed when the primary lags beyond threshold."
+  },
+  {
+    "id": "INC-012",
+    "title": "Auth token validation latency",
+    "description": "Token validation latency on auth-service rose sharply, slowing order submission though not failing outright.",
+    "affectedServices": ["auth-service"],
+    "severity": "MEDIUM",
+    "rootCause": "The auth-service database connection pool was exhausted under load, so token validations queued waiting for a free connection.",
+    "resolution": "Increased the connection pool size, added a validation timeout, and set an alert on pool saturation."
+  }
+]

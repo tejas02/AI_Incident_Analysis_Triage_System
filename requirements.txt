@@ -1,0 +1,8 @@
+# Runtime + test dependencies. Requires Python 3.10+.
+# All "AI" logic is hand-written stdlib; these libs only provide the web API and tests.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.5
+# Test-only (safe to install everywhere; keeps `pip install -r requirements.txt` one command):
+pytest>=8.0
+httpx>=0.27

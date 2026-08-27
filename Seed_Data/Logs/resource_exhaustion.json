@@ -1,0 +1,12 @@
+[
+  {"timestamp": "2024-01-15T14:00:00Z", "level": "WARN", "service": "matching-engine", "message": "Heap usage 82%"},
+  {"timestamp": "2024-01-15T14:00:20Z", "level": "WARN", "service": "matching-engine", "message": "Heap usage 88%"},
+  {"timestamp": "2024-01-15T14:01:00Z", "level": "ERROR", "service": "matching-engine", "message": "GC overhead limit exceeded, heap at 95%", "traceId": "t-5001"},
+  {"timestamp": "2024-01-15T14:01:08Z", "level": "ERROR", "service": "matching-engine", "message": "GC overhead limit exceeded, heap at 96%", "traceId": "t-5002"},
+  {"timestamp": "2024-01-15T14:01:16Z", "level": "ERROR", "service": "matching-engine", "message": "GC overhead limit exceeded, heap at 97%", "traceId": "t-5003"},
+  {"timestamp": "2024-01-15T14:01:24Z", "level": "ERROR", "service": "matching-engine", "message": "GC overhead limit exceeded, heap at 98%", "traceId": "t-5004"},
+  {"timestamp": "2024-01-15T14:01:32Z", "level": "ERROR", "service": "matching-engine", "message": "GC overhead limit exceeded, heap at 98%", "traceId": "t-5005"},
+  {"timestamp": "2024-01-15T14:01:40Z", "level": "ERROR", "service": "matching-engine", "message": "GC overhead limit exceeded, heap at 99%", "traceId": "t-5006"},
+  {"timestamp": "2024-01-15T14:01:48Z", "level": "FATAL", "service": "matching-engine", "message": "OutOfMemoryError: Java heap space, process terminating", "traceId": "t-5007"},
+  {"timestamp": "2024-01-15T14:02:30Z", "level": "INFO", "service": "matching-engine", "message": "Service restarted by orchestrator"}
+]

@@ -1,0 +1,4 @@
+[
+  {"service": "market-data-feed", "metric": "feed_latency_ms", "threshold": 1000, "currentValue": 5200},
+  {"service": "price-engine", "metric": "quote_staleness_ms", "threshold": 2000, "currentValue": 6100}
+]

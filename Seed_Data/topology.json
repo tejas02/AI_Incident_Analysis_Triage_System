@@ -1,0 +1,8 @@
+{
+  "order-gateway": ["auth-service", "matching-engine", "market-data-feed"],
+  "market-data-feed": ["price-engine"],
+  "matching-engine": ["trade-reporting"],
+  "auth-service": [],
+  "price-engine": [],
+  "trade-reporting": []
+}

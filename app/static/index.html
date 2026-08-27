@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Incident Analysis &amp; Triage</title>
+  <style>
+    :root {
+      --bg: #eef2f9; --surface: #ffffff; --text: #1f2933; --muted: #64748b;
+      --accent: #4f46e5; --accent-hover: #4338ca; --border: #dbe3ef;
+      --code-bg: #f4f6fb; --ok: #16a34a; --error: #dc2626; --error-bg: #fef2f2;
+      --badge: #eef2ff; --badge-text: #4338ca;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a; --surface: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+        --accent: #6366f1; --accent-hover: #818cf8; --border: #334155;
+        --code-bg: #0b1120; --ok: #4ade80; --error: #f87171; --error-bg: #3f1d1d;
+        --badge: #312e81; --badge-text: #c7d2fe;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { font: 15px/1.55 system-ui, -apple-system, sans-serif; color: var(--text);
+      background: var(--bg); margin: 0; padding: 2rem 1rem; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header { background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: #fff; border-radius: 14px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+      box-shadow: 0 10px 30px -12px rgba(79,70,229,.5); }
+    header h1 { margin: 0 0 .35rem; font-size: 1.5rem; }
+    header p { margin: 0; opacity: .92; }
+    header a { color: #fff; font-weight: 600; }
+    details { background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; margin: 0 0 1rem; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    summary { cursor: pointer; list-style: none; padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: .75rem; font-weight: 600;
+      user-select: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "▸"; margin-left: auto; color: var(--muted);
+      transition: transform .15s ease; }
+    details[open] summary::after { transform: rotate(90deg); }
+    summary:hover { background: var(--code-bg); }
+    .method { background: var(--badge); color: var(--badge-text);
+      font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+      padding: .2rem .5rem; border-radius: 6px; }
+    .path { font-family: ui-monospace, monospace; }
+    .desc { color: var(--muted); font-weight: 400; font-size: .9rem; }
+    .body { padding: 0 1.25rem 1.25rem; }
+    label { display: block; font-size: .85rem; color: var(--muted); margin: 0 0 .35rem; }
+    textarea { width: 100%; min-height: 9rem; padding: .7rem;
+      font: 13px/1.45 ui-monospace, monospace; color: var(--text);
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 8px; resize: vertical; }
+    textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .row { display: flex; gap: .6rem; align-items: center; margin-top: .75rem; }
+    button { padding: .55rem 1.2rem; font-size: .95rem;
+      font-weight: 600; color: #fff; background: var(--accent); border: 0;
+      border-radius: 8px; cursor: pointer; }
+    select { padding: .5rem .6rem; font-size: .9rem; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    button:hover { background: var(--accent-hover); }
+    pre { margin: .9rem 0 0; background: var(--code-bg); color: var(--text);
+      border: 1px solid var(--border); padding: .8rem; border-radius: 8px;
+      overflow: auto; max-height: 24rem; white-space: pre-wrap; word-break: break-word; }
+    pre:empty { display: none; }
+    pre.error { color: var(--error); background: var(--error-bg);
+      border-color: var(--error); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Incident Analysis &amp; Triage</h1>
+    <p>Edit the sample JSON, run it, and read the result. Full API reference at <a href="/docs">/docs</a>.</p>
+  </header>
+
+  <details open>
+    <summary><span class="method">POST</span><span class="path">/logs/analyze</span>
+      <span class="desc">cluster errors &amp; detect spikes</span></summary>
+    <div class="body">
+      <label for="logs-in">Request body — array of log entries</label>
+      <textarea id="logs-in" aria-label="logs analyze request body">[
+  {"timestamp": "2024-01-15T14:29:00Z", "level": "INFO", "service": "market-data-feed", "message": "Feed handler connected"},
+  {"timestamp": "2024-01-15T14:30:05Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1001, age 5200ms exceeds 1000ms", "traceId": "t-1"},
+  {"timestamp": "2024-01-15T14:30:10Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1002, age 5310ms exceeds 1000ms", "traceId": "t-2"},
+  {"timestamp": "2024-01-15T14:30:15Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1003, age 4980ms exceeds 1000ms", "traceId": "t-3"},
+  {"timestamp": "2024-01-15T14:30:20Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1004, age 6100ms exceeds 1000ms", "traceId": "t-4"},
+  {"timestamp": "2024-01-15T14:30:25Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1005, age 5550ms exceeds 1000ms", "traceId": "t-5"},
+  {"timestamp": "2024-01-15T14:30:30Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1006, age 5230ms exceeds 1000ms", "traceId": "t-6"}
+]</textarea>
+      <div class="row">
+        <button onclick="run('/logs/analyze', 'logs-in', 'logs-out', 'logs-fmt')">Analyze logs</button>
+        <select id="logs-fmt" aria-label="output format"><option value="text">Text</option><option value="json">JSON</option></select>
+      </div>
+      <pre id="logs-out"></pre>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="method">POST</span><span class="path">/incidents/triage</span>
+      <span class="desc">prioritize &amp; find similar incidents</span></summary>
+    <div class="body">
+      <label for="triage-in">Request body — incident</label>
+      <textarea id="triage-in" aria-label="incident triage request body">{
+  "title": "Stale price order rejections",
+  "description": "Orders rejected as stale; market data feed serving old quotes",
+  "affectedServices": ["order-gateway", "matching-engine", "market-data-feed"],
+  "severity": "HIGH",
+  "occurredAt": "2024-01-15T14:35:00Z"
+}</textarea>
+      <div class="row">
+        <button onclick="run('/incidents/triage', 'triage-in', 'triage-out', 'triage-fmt')">Triage incident</button>
+        <select id="triage-fmt" aria-label="output format"><option value="text">Text</option><option value="json">JSON</option></select>
+      </div>
+      <pre id="triage-out"></pre>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="method">POST</span><span class="path">/root-cause</span>
+      <span class="desc">rank probable causes with evidence</span></summary>
+    <div class="body">
+      <label for="root-in">Request body — logs + alerts + incident</label>
+      <textarea id="root-in" aria-label="root cause request body">{
+  "logs": [
+    {"timestamp": "2024-01-15T14:30:05Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1001, age 5200ms exceeds 1000ms", "traceId": "t-1"},
+    {"timestamp": "2024-01-15T14:30:10Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1002, age 5310ms exceeds 1000ms", "traceId": "t-2"},
+    {"timestamp": "2024-01-15T14:30:15Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1003, age 4980ms exceeds 1000ms", "traceId": "t-3"},
+    {"timestamp": "2024-01-15T14:30:20Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1004, age 6100ms exceeds 1000ms", "traceId": "t-4"},
+    {"timestamp": "2024-01-15T14:30:25Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1005, age 5550ms exceeds 1000ms", "traceId": "t-5"},
+    {"timestamp": "2024-01-15T14:30:30Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price for BOND-1006, age 5230ms exceeds 1000ms", "traceId": "t-6"}
+  ],
+  "alerts": [
+    {"service": "market-data-feed", "metric": "feed_latency_ms", "threshold": 1000, "currentValue": 5200}
+  ],
+  "incident": {
+    "title": "Stale price order rejections",
+    "description": "Orders rejected as stale; market data feed serving old quotes",
+    "affectedServices": ["order-gateway", "market-data-feed"],
+    "severity": "HIGH"
+  }
+}</textarea>
+      <div class="row">
+        <button onclick="run('/root-cause', 'root-in', 'root-out', 'root-fmt')">Suggest root cause</button>
+        <select id="root-fmt" aria-label="output format"><option value="text">Text</option><option value="json">JSON</option></select>
+      </div>
+      <pre id="root-out"></pre>
+    </div>
+  </details>
+</div>
+
+  <script>
+    async function run(url, inId, outId, fmtId) {
+      const out = document.getElementById(outId);
+      out.className = "";
+      out.textContent = "running...";
+      const raw = document.getElementById(inId).value;
+      const fmt = document.getElementById(fmtId).value;
+      // Guard blanks/whitespace and malformed JSON before hitting the network.
+      if (!raw.trim()) { out.className = "error"; out.textContent = "Input is empty."; return; }
+      try { JSON.parse(raw); }
+      catch (e) { out.className = "error"; out.textContent = "Invalid JSON: " + e.message; return; }
+      try {
+        const res = await fetch(url + (fmt === "text" ? "?format=text" : ""), {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: raw,
+        });
+        // Text responses come back as plain text; JSON responses are pretty-printed.
+        const shown = fmt === "text"
+          ? await res.text()
+          : JSON.stringify(await res.json(), null, 2);
+        out.className = res.ok ? "" : "error";
+        out.textContent = (res.ok ? "" : "HTTP " + res.status + "\n") + shown;
+      } catch (e) {
+        out.className = "error";
+        out.textContent = "Request failed: " + e;
+      }
+    }
+  </script>
+</body>
+</html>

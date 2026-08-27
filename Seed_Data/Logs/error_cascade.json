@@ -1,0 +1,17 @@
+[
+  {"timestamp": "2024-01-15T14:00:00Z", "level": "INFO", "service": "order-gateway", "message": "Accepting orders"},
+  {"timestamp": "2024-01-15T14:00:30Z", "level": "ERROR", "service": "market-data-feed", "message": "Price feed disconnected from price-engine, no heartbeat for 30s", "traceId": "t-2001"},
+  {"timestamp": "2024-01-15T14:00:35Z", "level": "ERROR", "service": "market-data-feed", "message": "Price feed disconnected from price-engine, no heartbeat for 45s", "traceId": "t-2002"},
+  {"timestamp": "2024-01-15T14:00:40Z", "level": "ERROR", "service": "market-data-feed", "message": "Price feed disconnected from price-engine, no heartbeat for 60s", "traceId": "t-2003"},
+  {"timestamp": "2024-01-15T14:00:45Z", "level": "ERROR", "service": "order-gateway", "message": "Order rejected: no fresh market data for BOND-2001", "traceId": "t-2004"},
+  {"timestamp": "2024-01-15T14:00:50Z", "level": "ERROR", "service": "order-gateway", "message": "Order rejected: no fresh market data for BOND-2002", "traceId": "t-2005"},
+  {"timestamp": "2024-01-15T14:00:55Z", "level": "ERROR", "service": "order-gateway", "message": "Order rejected: no fresh market data for BOND-2003", "traceId": "t-2006"},
+  {"timestamp": "2024-01-15T14:01:00Z", "level": "WARN", "service": "order-gateway", "message": "Retrying order submission (attempt 2)"},
+  {"timestamp": "2024-01-15T14:01:05Z", "level": "ERROR", "service": "matching-engine", "message": "Thread pool saturated, rejecting new orders", "traceId": "t-2007"},
+  {"timestamp": "2024-01-15T14:01:10Z", "level": "ERROR", "service": "matching-engine", "message": "Thread pool saturated, rejecting new orders", "traceId": "t-2008"},
+  {"timestamp": "2024-01-15T14:01:15Z", "level": "ERROR", "service": "matching-engine", "message": "Thread pool saturated, rejecting new orders", "traceId": "t-2009"},
+  {"timestamp": "2024-01-15T14:01:20Z", "level": "FATAL", "service": "matching-engine", "message": "Order book processing halted, backpressure limit exceeded", "traceId": "t-2010"},
+  {"timestamp": "2024-01-15T14:01:30Z", "level": "ERROR", "service": "order-gateway", "message": "Order rejected: no fresh market data for BOND-2004", "traceId": "t-2011"},
+  {"timestamp": "2024-01-15T14:02:00Z", "level": "INFO", "service": "market-data-feed", "message": "Reconnected to price-engine"},
+  {"timestamp": "2024-01-15T14:02:30Z", "level": "INFO", "service": "order-gateway", "message": "Order flow resuming"}
+]
