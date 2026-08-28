@@ -55,6 +55,7 @@ Design highlights:
 A virtual environment keeps dependencies isolated and gives you a clean `pip`.
 
 ```bash
+git clone https://github.com/tejas02/AI_Incident_Analysis_Triage_System.git
 cd AI_Incident_Analysis_Triage_System
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -100,6 +101,32 @@ python main.py root-cause path/to/request.json
 
 # add --format text for a human-readable summary instead of JSON:
 python main.py analyze-logs Seed_Data/Logs/error_spike.json --format text
+```
+
+Root cause needs **logs + active alerts + an incident** together, so build a
+request file and run it:
+
+```bash
+cat > /tmp/root_cause_request.json <<'JSON'
+{
+  "logs": [
+    {"timestamp": "2024-01-15T14:30:05Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price detected for instrument BOND-1001, age 5200ms exceeds 1000ms threshold"},
+    {"timestamp": "2024-01-15T14:30:10Z", "level": "ERROR", "service": "market-data-feed", "message": "Stale price detected for instrument BOND-1002, age 5310ms exceeds 1000ms threshold"}
+  ],
+  "alerts": [
+    {"service": "market-data-feed", "metric": "feed_latency_ms", "threshold": 1000, "currentValue": 5200}
+  ],
+  "incident": {
+    "title": "Stale price order rejections",
+    "description": "orders rejected as stale; market data feed serving old quotes",
+    "affectedServices": ["order-gateway", "market-data-feed"],
+    "severity": "HIGH"
+  }
+}
+JSON
+
+python main.py root-cause /tmp/root_cause_request.json                 # JSON
+python main.py root-cause /tmp/root_cause_request.json --format text   # human-readable + playbook
 ```
 
 ## Using the API
