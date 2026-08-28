@@ -76,7 +76,12 @@ def render_triage(t: TriageResult) -> str:
 
 
 def render_root_cause(r: RootCauseReport) -> str:
-    blocks = [f"{_title('Root Cause')}\n{r.summary}"]
+    top = r.rankedCauses[0] if r.rankedCauses else None
+    first = (
+        f"ROOT CAUSE — top confidence {top.confidence:.2f} on {top.service}"
+        if top else "ROOT CAUSE — no probable cause identified"
+    )
+    blocks = [f"{first}\n{'=' * len(first)}\n{r.summary}"]
 
     if r.rankedCauses:
         lines = [_section("Ranked Causes")]
@@ -86,7 +91,8 @@ def render_root_cause(r: RootCauseReport) -> str:
             for ev in c.evidence:
                 lines.append(f"      - {ev}")
             if c.supportingLogs:
-                lines.append("      Supporting logs:")
+                lines.append("      Supporting Logs")
+                lines.append("      " + "-" * len("Supporting Logs"))
                 for le in c.supportingLogs:
                     tid = f" [{le.traceId}]" if le.traceId else ""
                     lines.append(

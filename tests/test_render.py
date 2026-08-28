@@ -31,8 +31,10 @@ def test_root_cause_text_has_playbook():
         store.log_batches["error_spike"], store.alert_scenarios["stale_price"], INCIDENT
     )
     txt = to_text(report)
-    assert "ROOT CAUSE" in txt
-    assert "Supporting logs:" in txt
+    # Confidence is clearly stated on the very first line.
+    first_line = txt.splitlines()[0]
+    assert first_line.startswith("ROOT CAUSE") and "confidence" in first_line
+    assert "Supporting Logs" in txt                      # underlined sub-header
     assert "market-data-feed" in txt
     # Supporting data is shown before the playbook.
-    assert txt.index("Supporting logs:") < txt.index("PLAYBOOK TO START")
+    assert txt.index("Supporting Logs") < txt.index("PLAYBOOK TO START")
