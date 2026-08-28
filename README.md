@@ -35,10 +35,9 @@ Design highlights:
 - [Project Description](#project-description)
 - [Installation / Getting Started](#installation--getting-started)
   - [Prerequisites](#prerequisites)
-  - [1. Set up a virtual environment](#1-set-up-a-virtual-environment)
-  - [2. Install dependencies](#2-install-dependencies)
-  - [3. Run the app (REST API)](#3-run-the-app-rest-api)
-  - [4. Run via the CLI](#4-run-via-the-cli)
+  - [1. Get the code & create a virtual environment](#1-get-the-code--create-a-virtual-environment)
+  - [2. Install and run](#2-install-and-run)
+  - [3. Run via the CLI](#3-run-via-the-cli)
 - [Using the API](#using-the-api)
 - [Testing](#testing)
 - [Project Structure & Docs](#project-structure--docs)
@@ -50,9 +49,10 @@ Design highlights:
 - **Python 3.10+** (any recent `python3`; no specific micro-version required).
 - macOS / Linux / WSL. A working `python3` on your `PATH`.
 
-### 1. Set up a virtual environment
+### 1. Get the code & create a virtual environment (recommended)
 
-A virtual environment keeps dependencies isolated and gives you a clean `pip`.
+A virtual environment keeps dependencies isolated so the one-command setup below
+works cleanly on any machine.
 
 ```bash
 git clone https://github.com/tejas02/AI_Incident_Analysis_Triage_System.git
@@ -64,20 +64,12 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 Your prompt now shows `(.venv)`, and `python` / `pip` point inside it. Leave the
 environment later with `deactivate`.
 
-### 2. Install dependencies
+### 2. Install and run
+
+Inside the venv, the project runs with the single command from the brief:
 
 ```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-> Tip: always call pip as `python -m pip …` so packages install into the exact
-> interpreter you'll run.
-
-### 3. Run the app (REST API)
-
-```bash
-python main.py
+pip install -r requirements.txt && python main.py
 ```
 
 You'll see a startup banner and `Uvicorn running on http://127.0.0.1:8000`.
@@ -89,7 +81,12 @@ Open in a browser:
 
 Change the port with `PORT=8001 python main.py`.
 
-### 4. Run via the CLI
+> Inside an activated venv, `pip` and `python` are the venv's, so the exact command
+> above works as-is. If you are **not** using a venv, call them as
+> `python3 -m pip install -r requirements.txt && python3 main.py` so both resolve
+> to the same interpreter.
+
+### 3. Run via the CLI
 
 The CLI uses the same engine — no server needed.
 
