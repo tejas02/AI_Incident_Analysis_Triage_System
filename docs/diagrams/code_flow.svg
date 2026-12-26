@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 718" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<style>.t{font-weight:700;fill:#1e293b}.s{fill:#334155}.m{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#0f172a}.g{fill:#0f766e;font-weight:700}.el{fill:#475569;font-size:10.5px}.hd{font-weight:700;fill:#3730a3}</style></defs>
+<rect x="0" y="0" width="1000" height="718" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="20" class="hd">Code Logic Flow — request to response (stages timed)</text>
+<line x1="500" y1="96" x2="500" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="182" x2="480" y2="214" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="605" y1="240" x2="635" y2="240" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<rect x="578.8" y="231" width="82.4" height="16" rx="3" fill="#fff" opacity="0.92"/><text x="620" y="243" text-anchor="middle" class="el">wraps stages</text>
+<line x1="480" y1="266" x2="195" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="480" y1="266" x2="500" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="480" y1="266" x2="805" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="195" y1="374" x2="515" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<line x1="500" y1="374" x2="220" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<line x1="500" y1="374" x2="515" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<line x1="500" y1="374" x2="805" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<line x1="805" y1="374" x2="220" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<line x1="805" y1="374" x2="515" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<line x1="805" y1="374" x2="805" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<line x1="500" y1="374" x2="500" y2="498" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="546" x2="500" y2="570" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="400" y="52" width="200" height="44" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="500" y="72" text-anchor="middle" font-size="13" class="t">Client</text>
+<text x="500" y="87" text-anchor="middle" font-size="10.5" class="s">HTTP request / CLI command</text>
+<rect x="330" y="126" width="340" height="56" rx="10" fill="#dbeafe" stroke="#6366f1" stroke-width="1.5"/>
+<text x="500" y="146" text-anchor="middle" font-size="13" class="t">Adapters — api.py / cli.py</text>
+<text x="500" y="161" text-anchor="middle" font-size="10.5" class="s">validate body (Pydantic) · ?format / Accept</text>
+<rect x="355" y="214" width="250" height="52" rx="10" fill="#ede9fe" stroke="#6366f1" stroke-width="1.5"/>
+<text x="480" y="234" text-anchor="middle" font-size="13" class="t">DeterministicEngine</text>
+<text x="480" y="249" text-anchor="middle" font-size="10.5" class="s">AnalysisEngine seam → LLM swap</text>
+<rect x="635" y="214" width="325" height="52" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+<text x="797.5" y="234" text-anchor="middle" font-size="13" class="t">observability.stage_timer</text>
+<text x="797.5" y="249" text-anchor="middle" font-size="10.5" class="s">wraps every capability stage → timingsMs</text>
+<rect x="70" y="300" width="250" height="74" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="195" y="320" text-anchor="middle" font-size="13" class="t">log_analysis.analyze_logs</text>
+<text x="195" y="335" text-anchor="middle" font-size="10.5" class="s">ingest · cluster · detect · summarize</text>
+<text x="195" y="350" text-anchor="middle" font-size="10.5" class="g">stages timed → timingsMs</text>
+<rect x="375" y="300" width="250" height="74" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="500" y="320" text-anchor="middle" font-size="13" class="t">triage.triage_incident</text>
+<text x="500" y="335" text-anchor="middle" font-size="10.5" class="s">similarity · score · investigate</text>
+<text x="500" y="350" text-anchor="middle" font-size="10.5" class="g">stages timed → timingsMs</text>
+<rect x="680" y="300" width="250" height="74" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="805" y="320" text-anchor="middle" font-size="13" class="t">root_cause.suggest_root_causes</text>
+<text x="805" y="335" text-anchor="middle" font-size="10.5" class="s">alerts · logs · history · topology · rank</text>
+<text x="805" y="350" text-anchor="middle" font-size="10.5" class="g">stages timed → timingsMs</text>
+<rect x="70" y="410" width="300" height="56" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<text x="220" y="430" text-anchor="middle" font-size="13" class="t">DataStore ← Seed_Data/</text>
+<text x="220" y="445" text-anchor="middle" font-size="10.5" class="s">historical incidents · log batches · alerts</text>
+<rect x="390" y="410" width="250" height="56" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<text x="515" y="430" text-anchor="middle" font-size="13" class="t">ServiceTopology</text>
+<text x="515" y="445" text-anchor="middle" font-size="10.5" class="s">deps · dependents · most_depended_upon</text>
+<rect x="680" y="410" width="250" height="56" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+<text x="805" y="430" text-anchor="middle" font-size="13" class="t">similarity.py</text>
+<text x="805" y="445" text-anchor="middle" font-size="10.5" class="s">tokenize · cosine_tf · jaccard</text>
+<rect x="70" y="498" width="860" height="48" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+<text x="500" y="518" text-anchor="middle" font-size="13" class="t">render.py — renders every response</text>
+<text x="500" y="533" text-anchor="middle" font-size="10.5" class="s">JSON (default)  |  text (?format=text / Accept: text/plain)</text>
+<rect x="400" y="570" width="200" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="500" y="590" text-anchor="middle" font-size="13" class="t">Response</text>
+<text x="500" y="605" text-anchor="middle" font-size="10.5" class="s">JSON or human-readable text</text>
+<line x1="30" y1="654" x2="970" y2="654" stroke="#e2e8f0"/><text x="30" y="678" font-size="11" font-weight="700" fill="#475569">Legend</text><rect x="100" y="670" width="15" height="15" rx="3" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/><text x="121" y="682" font-size="11" fill="#334155">App layers / capabilities</text><rect x="301" y="670" width="15" height="15" rx="3" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/><text x="322" y="682" font-size="11" fill="#334155">Data &amp; topology</text><rect x="440" y="670" width="15" height="15" rx="3" fill="#fef9c3" stroke="#eab308" stroke-width="1.4"/><text x="461" y="682" font-size="11" fill="#334155">Cross-cutting (similarity, observability)</text><rect x="740.2" y="670" width="15" height="15" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="1.4"/><text x="761.2" y="682" font-size="11" fill="#334155">Render</text><rect x="823.4000000000001" y="670" width="15" height="15" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="844.4000000000001" y="682" font-size="11" fill="#334155">Output</text>
+</svg>

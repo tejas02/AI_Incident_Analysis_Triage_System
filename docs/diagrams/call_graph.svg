@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<style>
+.t{font-weight:700;fill:#1e293b}.s{fill:#334155}.m{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#0f172a}
+.el{fill:#475569;font-size:10.5px}.hd{font-weight:700;fill:#3730a3}
+</style></defs>
+<rect x="0" y="0" width="1000" height="670" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="20" class="hd">Function Call Diagram</text>
+<line x1="500" y1="96" x2="215" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="96" x2="440" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="96" x2="675" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="675" y1="166" x2="500" y2="196" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="236" x2="155" y2="270" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="236" x2="415" y2="270" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="236" x2="685" y2="270" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="155" y1="314" x2="105" y2="356" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="155" y1="314" x2="265" y2="356" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="415" y1="314" x2="445" y2="356" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="415" y1="314" x2="445" y2="414" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="415" y1="314" x2="647.5" y2="356" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560" y1="292" x2="270" y2="292" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<rect x="392.4" y="283" width="45.2" height="16" rx="3" fill="#ffffff" opacity="0.9"/><text x="415" y="295" text-anchor="middle" class="el">reuses</text>
+<line x1="685" y1="314" x2="445" y2="356" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="4 3"/>
+<line x1="685" y1="314" x2="647.5" y2="356" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="685" y1="314" x2="820" y2="356" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="820" y1="394" x2="830" y2="414" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="445" y1="394" x2="445" y2="470" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="445" y1="508" x2="465" y2="528" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="400" y="52" width="200" height="44" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="500" y="72" text-anchor="middle" font-size="13" class="t">main()</text>
+<text x="500" y="87" text-anchor="middle" font-size="10.5" class="s">entrypoint</text>
+<rect x="120" y="126" width="190" height="40" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+<text x="215" y="146" text-anchor="middle" font-size="13" class="t">configure_logging()</text>
+<rect x="330" y="126" width="220" height="40" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<text x="440" y="146" text-anchor="middle" font-size="13" class="t">DataStore.from_seed()</text>
+<rect x="570" y="126" width="210" height="40" rx="10" fill="#dbeafe" stroke="#6366f1" stroke-width="1.5"/>
+<text x="675" y="146" text-anchor="middle" font-size="13" class="t">create_app() / cli.main()</text>
+<rect x="400" y="196" width="200" height="40" rx="10" fill="#ede9fe" stroke="#6366f1" stroke-width="1.5"/>
+<text x="500" y="216" text-anchor="middle" font-size="13" class="t">DeterministicEngine.*</text>
+<rect x="40" y="270" width="230" height="44" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="155" y="290" text-anchor="middle" font-size="13" class="t">analyze_logs()</text>
+<rect x="300" y="270" width="230" height="44" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="415" y="290" text-anchor="middle" font-size="13" class="t">triage_incident()</text>
+<rect x="560" y="270" width="250" height="44" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="685" y="290" text-anchor="middle" font-size="13" class="t">suggest_root_causes()</text>
+<rect x="30" y="356" width="150" height="38" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="105" y="376" text-anchor="middle" font-size="13" class="t">_cluster_errors</text>
+<rect x="190" y="356" width="150" height="38" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="265" y="376" text-anchor="middle" font-size="13" class="t">_detect_spikes</text>
+<rect x="365" y="356" width="160" height="38" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="445" y="376" text-anchor="middle" font-size="13" class="t">rank_incidents</text>
+<rect x="545" y="356" width="205" height="38" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<text x="647.5" y="376" text-anchor="middle" font-size="13" class="t">most_depended_upon</text>
+<rect x="765" y="356" width="110" height="38" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="820" y="376" text-anchor="middle" font-size="13" class="t">_rank</text>
+<rect x="365" y="414" width="160" height="36" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="445" y="434" text-anchor="middle" font-size="13" class="t">priority_band</text>
+<rect x="765" y="414" width="130" height="36" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="830" y="434" text-anchor="middle" font-size="13" class="t">_build_playbook</text>
+<rect x="365" y="470" width="160" height="38" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="445" y="490" text-anchor="middle" font-size="13" class="t">_score_incident</text>
+<rect x="320" y="528" width="290" height="40" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+<text x="465" y="548" text-anchor="middle" font-size="13" class="t">tokenize · cosine_tf · jaccard</text>
+<text x="465" y="563" text-anchor="middle" font-size="10.5" class="s">similarity.py</text>
+
+<line x1="30" y1="606" x2="970" y2="606" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30" y="630" font-size="11" font-weight="700" fill="#475569">Legend</text><rect x="100" y="622" width="15" height="15" rx="3" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/><text x="121" y="634" font-size="11" fill="#334155">App functions</text><rect x="226.60000000000002" y="622" width="15" height="15" rx="3" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/><text x="247.60000000000002" y="634" font-size="11" fill="#334155">Data & topology</text><rect x="365.6" y="622" width="15" height="15" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="1.4"/><text x="386.6" y="634" font-size="11" fill="#334155">Cross-cutting helper</text><rect x="535.6" y="622" width="15" height="15" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/><text x="556.6" y="634" font-size="11" fill="#334155">Internal helper fn</text>
+</svg>

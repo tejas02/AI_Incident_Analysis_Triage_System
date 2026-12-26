@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 710" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<style>.t{font-weight:700;fill:#1e293b}.s{fill:#334155}.m{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#0f172a}.g{fill:#0f766e;font-weight:700}.el{fill:#475569;font-size:10.5px}.hd{font-weight:700;fill:#3730a3}</style></defs>
+<rect x="0" y="0" width="1000" height="710" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="20" class="hd">Confidence Score &amp; RANKED CAUSES — derivation</text>
+<line x1="500" y1="98" x2="145" y2="132" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="98" x2="380" y2="132" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="98" x2="615" y2="132" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="98" x2="850" y2="132" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="145" y1="202" x2="500" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="380" y1="202" x2="500" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="615" y1="202" x2="500" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="850" y1="202" x2="500" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="302" x2="500" y2="334" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="380" x2="500" y2="410" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="454" x2="500" y2="486" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="500" y1="546" x2="500" y2="566" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="330" y="52" width="340" height="46" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="500" y="72" text-anchor="middle" font-size="13" class="t">Inputs</text>
+<text x="500" y="87" text-anchor="middle" font-size="10.5" class="s">logs · active alerts · incident · topology</text>
+<rect x="40" y="132" width="210" height="70" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="145" y="152" text-anchor="middle" font-size="13" class="t">Alerts signal</text>
+<text x="145" y="167" text-anchor="middle" font-size="10.5" class="m">0.40 · min(1,(cv-th)/th)</text>
+<text x="145" y="182" text-anchor="middle" font-size="10.5" class="s">strongest per service</text>
+<rect x="270" y="132" width="220" height="70" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="380" y="152" text-anchor="middle" font-size="13" class="t">Logs signal</text>
+<text x="380" y="167" text-anchor="middle" font-size="10.5" class="m">0.35 · min(1, cluster/20)</text>
+<text x="380" y="182" text-anchor="middle" font-size="10.5" class="m">+0.10 if in a spike</text>
+<rect x="510" y="132" width="210" height="70" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="615" y="152" text-anchor="middle" font-size="13" class="t">History signal</text>
+<text x="615" y="167" text-anchor="middle" font-size="10.5" class="m">0.35 · sim (if sim&gt;=0.2)</text>
+<text x="615" y="182" text-anchor="middle" font-size="10.5" class="s">-&gt; incident origin service</text>
+<rect x="740" y="132" width="220" height="70" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<text x="850" y="152" text-anchor="middle" font-size="13" class="t">Topology signal</text>
+<text x="850" y="167" text-anchor="middle" font-size="10.5" class="m">+0.15 to deepest</text>
+<text x="850" y="182" text-anchor="middle" font-size="10.5" class="s">failing service (origin)</text>
+<rect x="330" y="246" width="340" height="56" rx="10" fill="#ede9fe" stroke="#6366f1" stroke-width="1.5"/>
+<text x="500" y="266" text-anchor="middle" font-size="13" class="t">Per-service accumulation</text>
+<text x="500" y="281" text-anchor="middle" font-size="10.5" class="m">score = alert + logs + history + topology</text>
+<text x="500" y="296" text-anchor="middle" font-size="10.5" class="s">+ merged evidence, supportingLogs, relatedId</text>
+<rect x="360" y="334" width="280" height="46" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+<text x="500" y="354" text-anchor="middle" font-size="13" class="t">confidence = min(1.0, score)</text>
+<text x="500" y="369" text-anchor="middle" font-size="10.5" class="s">clamp to [0,1]</text>
+<rect x="360" y="410" width="280" height="44" rx="10" fill="#dbeafe" stroke="#6366f1" stroke-width="1.5"/>
+<text x="500" y="430" text-anchor="middle" font-size="13" class="t">sort by confidence desc, name</text>
+<text x="500" y="445" text-anchor="middle" font-size="10.5" class="s">keep top 5</text>
+<rect x="250" y="486" width="500" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="500" y="506" text-anchor="middle" font-size="13" class="t">RANKED CAUSES</text>
+<text x="500" y="521" text-anchor="middle" font-size="10.5" class="s">each: cause · service · confidence · evidence</text>
+<text x="500" y="536" text-anchor="middle" font-size="10.5" class="s">· supportingLogs · relatedIncidentId</text>
+<rect x="360" y="566" width="280" height="44" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+<text x="500" y="586" text-anchor="middle" font-size="13" class="t">Playbook</text>
+<text x="500" y="601" text-anchor="middle" font-size="10.5" class="s">start-here steps from top cause</text>
+<rect x="770" y="330" width="210" height="150" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="875" y="350" text-anchor="middle" font-size="13" class="t">Worked example</text>
+<text x="875" y="365" text-anchor="middle" font-size="10.5" class="m">market-data-feed:</text>
+<text x="875" y="380" text-anchor="middle" font-size="10.5" class="m"> alerts   0.40</text>
+<text x="875" y="395" text-anchor="middle" font-size="10.5" class="m"> logs     0.275</text>
+<text x="875" y="410" text-anchor="middle" font-size="10.5" class="m"> history  0.35 x sim</text>
+<text x="875" y="425" text-anchor="middle" font-size="10.5" class="m"> topology 0.15</text>
+<text x="875" y="440" text-anchor="middle" font-size="10.5" class="m"> = min(1, ~1.0) = 1.00</text>
+<text x="875" y="455" text-anchor="middle" font-size="10.5" class="s">top RANKED CAUSE</text>
+<line x1="30" y1="646" x2="970" y2="646" stroke="#e2e8f0"/><text x="30" y="670" font-size="11" font-weight="700" fill="#475569">Legend</text><rect x="100" y="662" width="15" height="15" rx="3" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/><text x="121" y="674" font-size="11" fill="#334155">Inputs / signals</text><rect x="245.2" y="662" width="15" height="15" rx="3" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/><text x="266.2" y="674" font-size="11" fill="#334155">Topology</text><rect x="340.79999999999995" y="662" width="15" height="15" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="1.4"/><text x="361.79999999999995" y="674" font-size="11" fill="#334155">Transform</text><rect x="442.59999999999997" y="662" width="15" height="15" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="463.59999999999997" y="674" font-size="11" fill="#334155">RANKED CAUSES</text><rect x="569.1999999999999" y="662" width="15" height="15" rx="3" fill="#fee2e2" stroke="#ef4444" stroke-width="1.4"/><text x="590.1999999999999" y="674" font-size="11" fill="#334155">Playbook</text><rect x="664.8" y="662" width="15" height="15" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/><text x="685.8" y="674" font-size="11" fill="#334155">Worked example</text>
+</svg>
