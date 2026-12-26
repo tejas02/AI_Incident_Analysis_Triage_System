@@ -1,3 +1,3 @@
 [
-  {"service":"trade-reporting","metric":"disk_used_pct","threshold":80,"currentValue":100,"id":"alrt-1005","firedAt":"2024-01-15T14:04:00.000Z","priority":"P3","runbookUrl":"https://runbooks.tradeweb.internal/alerts/disk_used_pct","status":"firing"}
+  {"service":"trade-reporting","metric":"disk_used_pct","threshold":80,"currentValue":100,"id":"alrt-1005","firedAt":"2024-01-15T14:04:00.000Z","priority":"P3","runbookUrl":"https://runbooks.example.internal/alerts/disk_used_pct","status":"firing"}
 ]

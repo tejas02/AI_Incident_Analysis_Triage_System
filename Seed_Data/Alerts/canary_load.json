@@ -1,3 +1,3 @@
 [
-  {"service":"matching-engine","metric":"load_average","threshold":4,"currentValue":12,"id":"alrt-1014","firedAt":"2024-01-15T14:13:00.000Z","priority":"P1","runbookUrl":"https://runbooks.tradeweb.internal/alerts/load_average","status":"firing"}
+  {"service":"matching-engine","metric":"load_average","threshold":4,"currentValue":12,"id":"alrt-1014","firedAt":"2024-01-15T14:13:00.000Z","priority":"P1","runbookUrl":"https://runbooks.example.internal/alerts/load_average","status":"firing"}
 ]

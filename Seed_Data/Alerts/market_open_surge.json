@@ -1,4 +1,4 @@
 [
-  {"service":"order-gateway","metric":"ack_latency_ms","threshold":100,"currentValue":900,"id":"alrt-1001","firedAt":"2024-01-15T14:00:00.000Z","priority":"P1","runbookUrl":"https://runbooks.tradeweb.internal/alerts/ack_latency_ms","status":"firing"},
-  {"service":"trade-reporting","metric":"reporting_lag_seconds","threshold":60,"currentValue":240,"id":"alrt-1002","firedAt":"2024-01-15T14:01:00.000Z","priority":"P1","runbookUrl":"https://runbooks.tradeweb.internal/alerts/reporting_lag_seconds","status":"firing"}
+  {"service":"order-gateway","metric":"ack_latency_ms","threshold":100,"currentValue":900,"id":"alrt-1001","firedAt":"2024-01-15T14:00:00.000Z","priority":"P1","runbookUrl":"https://runbooks.example.internal/alerts/ack_latency_ms","status":"firing"},
+  {"service":"trade-reporting","metric":"reporting_lag_seconds","threshold":60,"currentValue":240,"id":"alrt-1002","firedAt":"2024-01-15T14:01:00.000Z","priority":"P1","runbookUrl":"https://runbooks.example.internal/alerts/reporting_lag_seconds","status":"firing"}
 ]

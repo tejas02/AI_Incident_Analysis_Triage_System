@@ -54,7 +54,7 @@ Sessions: **S1** `01a03e1c` (init) · **S2** `01a03e3f` (build & iterate).
 1. "If a new incident is added to the seed data, how do we make sure the model is trained on it?" *(→ deterministic retrieval; reload, no training)*
 2. "I brainstormed more incident scenarios — review which are worth adding, and what's the impact of adding new `*.json` to the seed data."
 3. "Add the 8 recommended incidents with corresponding Logs/Alerts and test-suite changes."
-4. "Here's a real production log sample (`~/Downloads/tradeweb_example_log.json`) — incorporate some fields/mock data into the seed so it looks realistic, without editing code or changing the workflow."
+4. "Here's a real production log sample (`~/Downloads/tradeweb_example_log.json`) — incorporate some fields/mock data into the seed so it looks realistic, without editing code or changing the workflow." *(Note: this sample was mock data, not a real log.)*
 5. "Are there other seed logs we can enrich the same way, without editing code or affecting the workflow?"
 6. "Add `id/firedAt/priority/runbookUrl/status` to Alerts (status = `firing`) and `detectedAt/ticket/owner/mttrMinutes` to Incidents."
 

@@ -1,5 +1,7 @@
 WALKTHROUGH.md 
-PROMPTS.md
 AI_SUPPORT_ENGINEER_CHALLENGE.md
 .venv/
 docs/
+
+__pycache__/
+*.pyc
